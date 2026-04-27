@@ -1,52 +1,74 @@
-function showSignup() {
-  document.getElementById("loginForm").classList.add("hidden");
-  document.getElementById("signupForm").classList.remove("hidden");
-  document.getElementById("formTitle").innerText = "Sign Up";
-}
-
 function showLogin() {
   document.getElementById("signupForm").classList.add("hidden");
   document.getElementById("loginForm").classList.remove("hidden");
-  document.getElementById("formTitle").innerText = "Login";
+}
+
+function showSignup() {
+  document.getElementById("signupForm").classList.remove("hidden");
+  document.getElementById("loginForm").classList.add("hidden");
 }
 
 function signup() {
-  let name = document.getElementById("signupName").value;
-  let email = document.getElementById("signupEmail").value;
-  let password = document.getElementById("signupPassword").value;
+  const name = document.getElementById("signupName").value;
+  const email = document.getElementById("signupEmail").value;
+  const password = document.getElementById("signupPassword").value;
 
-  if (name === "" || email === "" || password === "") {
-    alert("Please fill all fields");
+  if (!name || !email || !password) {
+    Swal.fire({
+      icon: "warning",
+      title: "Missing Fields",
+      text: "Please fill all fields"
+    });
     return;
   }
 
-  let user = {
-    name: name,
-    email: email,
-    password: password
-  };
+  const user = { name, email, password };
+  localStorage.setItem("user", JSON.stringify(user));
 
-  localStorage.setItem(email, JSON.stringify(user));
-  alert("Signup successful!");
+  Swal.fire({
+    icon: "success",
+    title: "Signup Successful 🎉",
+    text: "Now login to continue"
+  });
+
   showLogin();
 }
 
 function login() {
-  let email = document.getElementById("loginEmail").value;
-  let password = document.getElementById("loginPassword").value;
+  const email = document.getElementById("loginEmail").value;
+  const password = document.getElementById("loginPassword").value;
 
-  let storedUser = localStorage.getItem(email);
+  const storedUser = JSON.parse(localStorage.getItem("user"));
 
-  if (storedUser === null) {
-    alert("User not found");
+  if (!storedUser) {
+    Swal.fire({
+      icon: "error",
+      title: "No User Found",
+      text: "Please sign up first"
+    });
     return;
   }
 
-  let user = JSON.parse(storedUser);
-
-  if (user.password === password) {
-    alert("Login successful! Welcome " + user.name);
+  if (email === storedUser.email && password === storedUser.password) {
+    Swal.fire({
+      icon: "success",
+      title: "Login Successful ✅",
+      text: "Welcome back!",
+      confirmButtonColor: "#ff1e56"
+    }).then(() => {
+      window.location.href = "index.html"; // change if needed
+    });
   } else {
-    alert("Incorrect password");
-  }
-}
+    Swal.fire({
+      icon: "error",
+      title: "Invalid Credentials",
+      text: "Email or password is incorrect"
+    });   
+    } 
+     window.location.href="cv.html";
+
+    }
+
+  
+
+

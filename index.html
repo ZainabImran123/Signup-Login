@@ -3,33 +3,37 @@
 <head>
   <meta charset="UTF-8">
   <title>Login & Signup</title>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="login.css">
 </head>
 <body>
 
 <div class="container">
-  <div class="form-box">
-
-    <h2 id="formTitle">Login</h2>
+  <div class="form-box1">
+    <h1>Welcome!</h1>
+    <img src="https://i.pinimg.com/736x/97/8d/9c/978d9ca6ef6646b2437cad38f43cdbe2.jpg" alt="">
+  </div>
+  <div class="form-box2">
 
     <div id="signupForm" class="form hidden">
-      <input type="text" id="signupName" placeholder="Full Name">
-      <input type="email" id="signupEmail" placeholder="Email">
-      <input type="password" id="signupPassword" placeholder="Password">
-      <button onclick="signup()">Sign Up</button>
+          <h2 id="title">Signup</h2>
+      <input type="text" id="signupName" placeholder="Full Name"> <br> <br>
+      <input type="email" id="signupEmail" placeholder="Email"> <br> <br> 
+      <input type="password" id="signupPassword" placeholder="Password"> <br> <br>
+      <button class="btn1" onclick="signup()">Sign Up</button>
       <p>Already have an account? <span onclick="showLogin()">Login</span></p>
     </div>
 
     <div id="loginForm" class="form">
-      <input type="email" id="loginEmail" placeholder="Email">
-      <input type="password" id="loginPassword" placeholder="Password">
-      <button onclick="login()">Login</button>
+          <h2 id="title">Login</h2>
+      <input type="email" id="loginEmail" placeholder="Email"> <br> <br>
+      <input type="password" id="loginPassword" placeholder="Password"> <br> <br>
+      <button class="btn2" onclick="login()">Login</button> <br>
       <p>Don't have an account? <span onclick="showSignup()">Sign Up</span></p>
     </div>
 
   </div>
 </div>
-
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 <script src="app.js"></script>
 </body>
 </html>

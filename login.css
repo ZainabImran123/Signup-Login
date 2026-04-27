@@ -1,0 +1,114 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  height: 100vh;
+  background: linear-gradient(135deg, #ff4d6d, #ff99ac);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.container {
+  width: 800px;
+  height: 450px;
+  display: flex;
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+  background: #fff;
+}
+
+/* LEFT SIDE (IMAGE BOX) */
+.form-box1 {
+  width: 50%;
+  background: linear-gradient(135deg, #ff1e56, #ff6f91);
+  color: white;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.form-box1 h1 {
+  margin-bottom: 20px;
+}
+
+.form-box1 img {
+  width: 80%;
+  border-radius: 10px;
+}
+
+/* RIGHT SIDE (FORM BOX) */
+.form-box2 {
+  width: 50%;
+  padding: 40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+h2 {
+  margin-bottom: 20px;
+  color: #ff1e56;
+}
+
+input {
+  width: 100%;
+  padding: 10px;
+  margin: 8px 0;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  outline: none;
+}
+
+input:focus {
+  border-color: #ff4d6d;
+}
+
+button {
+  width: 100%;
+  padding: 10px;
+  background: linear-gradient(135deg, #ff1e56, #ff6f91);
+  border: none;
+  color: white;
+  border-radius: 8px;
+  cursor: pointer;
+  margin-top: 10px;
+  transition: 0.3s;
+}
+
+button:hover {
+  opacity: 0.85;
+}
+
+p {
+  margin-top: 10px;
+  font-size: 14px;
+}
+
+span {
+  color: #ff1e56;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.hidden {
+  display: none;
+}
+body {
+  min-height: 100vh;   /* not height */
+  margin: 0;
+  background: linear-gradient(135deg, #ff4d6d, #ff99ac);
+
+  display: flex;
+  justify-content: center;
+
+  /* ❌ REMOVE align-items: center */
+  padding: 40px 0;  /* gives vertical space instead */
+}
