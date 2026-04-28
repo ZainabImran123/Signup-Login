@@ -112,3 +112,8 @@ body {
   /* ❌ REMOVE align-items: center */
   padding: 40px 0;  /* gives vertical space instead */
 }
+.my-custom-button-class {
+  background-color: rgb(250, 96, 168) !important;
+  color: white;
+  border-radius: 10px;
+}

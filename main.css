@@ -1,0 +1,158 @@
+/* * {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', sans-serif;
+} */
+ *{
+  font-family: 'Segoe UI', sans-serif;
+ }
+ /* nav{
+  height: 190px;
+  width: 105%;
+  position: sticky;
+  background-color: #ffe0e0;
+  margin-bottom: 1860px;
+ }
+ .on{
+  color: black;
+  background-color:#000000;
+  height: 50px;
+  width: 130px;
+  margin-left: 1400px;
+  z-index: 1; */
+  /* margin-top: 100px;
+ }*/
+ #previewImg { 
+height: 200px;
+display: none;
+object-fit: cover;
+}
+
+body {
+  height: 1940px;
+  background: linear-gradient(rgba(255, 0, 85, 0.6), rgba(255, 105, 180, 0.6)),
+              url("https://images.unsplash.com/photo-1519389950473-47ba0277781c");
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+}
+.sign{
+  color: black;
+  text-align: center;
+}
+p{
+  color: black;
+  text-align: center;
+}
+
+.box1 {
+  width: 900px;
+  height: 1520px;
+  /* overflow-y: auto; */
+  background: #ffffff;
+  padding: 25px 30px;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(255, 0, 85, 0.3);
+  border: 2px solid #ff4d6d;
+  margin-top: 40px;
+  margin-left: -40px;
+}
+.img{
+  height: 50px;
+  width: 50px;
+}
+
+input, textarea {
+  width: 100%;
+  padding: 10px;
+  margin-top: 5px;
+  margin-bottom: 15px;
+  border-radius: 6px;
+  border: 1px solid #ffccd5;
+  outline: none;
+  transition: 0.3s;
+}
+
+input:focus, textarea:focus {
+  border-color: #ff4d6d;
+  box-shadow: 0 0 5px rgba(255, 77, 109, 0.5);
+}
+
+/* Button */
+button {
+  width: 100%;
+  padding: 12px;
+  background: linear-gradient(45deg, #ff4d6d, #ff85a1);
+  border: none;
+  color: white;
+  font-size: 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+/* Button Hover */
+button:hover {
+  background: linear-gradient(45deg, #d90429, #ff4d6d);
+  transform: scale(1.03);
+}
+
+/* Scrollbar Styling */
+.box1::-webkit-scrollbar {
+  width: 8px;
+}
+
+.box1::-webkit-scrollbar-thumb {
+  background: #ff4d6d;
+  border-radius: 10px;
+}
+
+/* Image Upload Section */
+.img-upload {
+  text-align: center;
+  margin: 20px 0;
+}
+
+/* Hide default file input */
+#imgInput {
+  display: none;
+}
+
+/* Custom Button */
+.upload-btn {
+  display: inline-block;
+  padding: 10px 20px;
+  background: linear-gradient(45deg, #ff4d6d, #ff85a1);
+  color: #fff;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: 0.3s;
+}
+
+.upload-btn:hover {
+  background: linear-gradient(45deg, #d90429, #ff4d6d);
+  transform: scale(1.05);
+}
+
+/* Image Preview Container */
+.img-preview {
+  margin-top: 15px;
+  display: flex;
+  justify-content: center;
+}
+
+/* Image Styling */
+#previewImg {
+  width: 140px;
+  height: 140px;
+  object-fit: cover;
+  border-radius: 50%; /* makes it circular */
+  border: 4px solid #ff4d6d;
+  box-shadow: 0 5px 15px rgba(255, 77, 109, 0.4);
+  display: none; /* hidden until image selected */
+}

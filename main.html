@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="main.css">
+</head>
+<body>
+
+  <form class="form" onsubmit="showData(event)">
+
+    <div class="box1">
+    <h2 class="sign">Signup Form</h2> 
+    <p class="plz">Please provide the required information in all fields to Create Your CV</p><br><br> 
+
+
+  Full Name: <br><input type="text" id="name" required><br><br> 
+  City: <br><input type="text" id="city" required><br><br>
+  Email:<br><input type="email" id="email" required><br><br> 
+  Contact: <br><input type="phone" id="phone" required> <br><br>
+  Skills: <br><textarea type="text" id="skills" rows="5" required></textarea><br><br>
+  Work Experience: <br><textarea type="text" id="work" required></textarea><br><br>
+  Education: <br><textarea type="text" id="educ" required></textarea><br><br> 
+  Language: <br><input type="text" id="lang" required><br><br> 
+  About Me: <br><textarea type="text" id="about"required></textarea><br><br>
+
+ <div class="img-upload">
+  <label for="imgInput" class="upload-btn">Choose Profile Image</label>
+  <input type="file" id="imgInput" accept="image/*"> 
+ 
+  <div class="img-preview">
+    <img id="previewImg" src="" alt="Preview Image">
+  </div>
+</div>
+
+
+  <button type="submit">Submit</button>
+  </div>
+  </form>
+  <p id="result"></p>
+
+ 
+
+
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+      crossorigin="anonymous"
+    ></script>
+
+    <script src="main.js"></script>
+</body>
+</html>

@@ -17,7 +17,11 @@ function signup() {
     Swal.fire({
       icon: "warning",
       title: "Missing Fields",
-      text: "Please fill all fields"
+      text: "Please fill all fields",
+        customClass: {
+    confirmButton: 'my-custom-button-class'
+  },
+
     });
     return;
   }
@@ -28,7 +32,11 @@ function signup() {
   Swal.fire({
     icon: "success",
     title: "Signup Successful 🎉",
-    text: "Now login to continue"
+    text: "Now login to continue",
+      customClass: {
+    confirmButton: 'my-custom-button-class'
+  },
+
   });
 
   showLogin();
