@@ -51,7 +51,7 @@ p{
 
 .box1 {
   width: 900px;
-  height: 1520px;
+  height: 1590px;
   /* overflow-y: auto; */
   background: #ffffff;
   padding: 25px 30px;
@@ -155,4 +155,12 @@ button:hover {
   border: 4px solid #ff4d6d;
   box-shadow: 0 5px 15px rgba(255, 77, 109, 0.4);
   display: none; /* hidden until image selected */
+}
+.next{
+  color: black;
+  text-align: center;
+  align-items: center;
+  text-decoration: none;
+  margin-left: 430px;
+
 }

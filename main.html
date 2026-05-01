@@ -16,16 +16,8 @@
 
 
   Full Name: <br><input type="text" id="name" required><br><br> 
-  City: <br><input type="text" id="city" required><br><br>
-  Email:<br><input type="email" id="email" required><br><br> 
-  Contact: <br><input type="phone" id="phone" required> <br><br>
-  Skills: <br><textarea type="text" id="skills" rows="5" required></textarea><br><br>
-  Work Experience: <br><textarea type="text" id="work" required></textarea><br><br>
-  Education: <br><textarea type="text" id="educ" required></textarea><br><br> 
-  Language: <br><input type="text" id="lang" required><br><br> 
   About Me: <br><textarea type="text" id="about"required></textarea><br><br>
-
- <div class="img-upload">
+   <div class="img-upload">
   <label for="imgInput" class="upload-btn">Choose Profile Image</label>
   <input type="file" id="imgInput" accept="image/*"> 
  
@@ -33,9 +25,17 @@
     <img id="previewImg" src="" alt="Preview Image">
   </div>
 </div>
+  City: <br><input type="text" id="city" required><br><br>
+  Email:<br><input type="email" id="email" required><br><br> 
+  Contact: <br><input type="phone" id="phone" required> <br><br>
+  Linkedin Profile: <br><input type="text" id="pro" required><br><br>
+  Skills: <br><textarea type="text" id="skills" rows="5" required></textarea><br><br>
+  Work Experience: <br><textarea type="text" id="work" required></textarea><br><br>
+  Education: <br><textarea type="text" id="educ" required></textarea><br><br> 
+  Language: <br><input type="text" id="lang" required><br><br> 
 
-
-  <button type="submit">Submit</button>
+<!-- <h2><a class="next" href="./tem.html">Next</a></h2> -->
+ <button type="button" onclick="saveData()">Next</button>
   </div>
   </form>
   <p id="result"></p>
