@@ -1,58 +1,31 @@
-document.addEventListener("DOMContentLoaded", () => {
-    // Load data from localStorage or use fallback preview data
-    const cvData = JSON.parse(localStorage.getItem("userCVData")) || {
-        profileImg: "https://via.placeholder.com/150",
-        name: "mohammad imran",
-        title: "Professional Title",
-        phone: "+923213885655",
-        email: "zainab9405176@gmail.com",
-        city: "Karachi, Pakistan",
-        education: "sazs",
-        skills: "HTML, CSS, JavaScript",
-        language: "English",
-        about: "d cxd",
-        work: "2d",
-        linkedin: "linkedin.com/in/mohammadimran"
-    };
+var data = JSON.parse(localStorage.getItem("cvData")) || {};
 
-    const setElementText = (id, value) => {
-        const el = document.getElementById(id);
-        if (el) {
-            if (value && value.includes("\n")) {
-                el.innerHTML = value.replace(/\n/g, "<br>");
-            } else {
-                el.textContent = value || "";
-            }
-        }
-    };
+// TEXT
+if (document.getElementById("name")) document.getElementById("name").innerText = data.name || "";
+if (document.getElementById("about")) document.getElementById("about").innerText = data.about || "";
+if (document.getElementById("city")) document.getElementById("city").innerText = data.city || "";
+if (document.getElementById("email")) document.getElementById("email").innerText = data.email || "";
+if (document.getElementById("phone")) document.getElementById("phone").innerText = data.phone || "";
+if (document.getElementById("linkedin")) document.getElementById("linkedin").innerText = data.linkedin || "";
+if (document.getElementById("skills")) document.getElementById("skills").innerText = data.skills || "";
+if (document.getElementById("work")) document.getElementById("work").innerText = data.work || "";
+if (document.getElementById("education")) document.getElementById("education").innerText = data.education || "";
+if (document.getElementById("language")) document.getElementById("language").innerText = data.language || "";
 
-    setElementText("name", cvData.name);
-    setElementText("title", cvData.title);
-    setElementText("phone", cvData.phone);
-    setElementText("email", cvData.email);
-    setElementText("city", cvData.city);
-    setElementText("education", cvData.education);
-    setElementText("skills", cvData.skills);
-    setElementText("language", cvData.language);
-    setElementText("about", cvData.about);
-    setElementText("work", cvData.work);
-    setElementText("linkedin", cvData.linkedin);
+// IMAGE
+if (data.image && document.getElementById("profileImg")) {
+    document.getElementById("profileImg").src = data.image;
+}
 
-    const imgEl = document.getElementById("profileImg");
-    if (imgEl && cvData.profileImg) {
-        imgEl.src = cvData.profileImg;
-    }
-});
-
-// Function to download the CV directly as My_CV.pdf
+// PDF DOWNLOAD
 function downloadPDF() {
-    const element = document.querySelector(".main");
-    const options = {
+    var element = document.querySelector(".main");
+    var opt = {
         margin: 0,
         filename: 'My_CV.pdf',
         image: { type: 'jpeg', quality: 0.98 },
         html2canvas: { scale: 2, useCORS: true },
         jsPDF: { unit: 'in', format: 'a4', orientation: 'portrait' }
     };
-    html2pdf().set(options).from(element).save();
+    html2pdf().set(opt).from(element).save();
 }
