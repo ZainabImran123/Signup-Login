@@ -20,12 +20,59 @@ if (data.image && document.getElementById("profileImg")) {
 // PDF DOWNLOAD
 function downloadPDF() {
     var element = document.querySelector(".main");
+
+    if (!element) {
+        Swal.fire({
+            icon: "error",
+            title: "Error",
+            text: "CV container not found!",
+            customClass: {
+                confirmButton: "my-custom-button-class",
+            },
+        });
+        return;
+    }
+
+    // Show loading spinner
+    Swal.fire({
+        title: "Generating PDF...",
+        text: "Please wait while your CV is downloading.",
+        allowOutsideClick: false,
+        didOpen: () => {
+            Swal.showLoading();
+        },
+    });
+
     var opt = {
         margin: 0,
-        filename: 'My_CV.pdf',
-        image: { type: 'jpeg', quality: 0.98 },
+        filename: (data.name ? data.name.replace(/\s+/g, "_") : "My") + "_CV.pdf",
+        image: { type: "jpeg", quality: 0.98 },
         html2canvas: { scale: 2, useCORS: true },
-        jsPDF: { unit: 'in', format: 'a4', orientation: 'portrait' }
+        jsPDF: { unit: "in", format: "a4", orientation: "portrait" },
     };
-    html2pdf().set(opt).from(element).save();
+
+    html2pdf()
+        .set(opt)
+        .from(element)
+        .save()
+        .then(() => {
+            Swal.fire({
+                icon: "success",
+                title: "Downloaded! 🎉",
+                text: "Your CV has been saved successfully.",
+                timer: 2000,
+                showConfirmButton: false,
+            });
+        })
+        .catch((err) => {
+            console.error(err);
+            Swal.fire({
+                icon: "error",
+                title: "Download Failed",
+                text: "Something went wrong while generating the PDF.",
+                customClass: {
+                    confirmButton: "my-custom-button-class",
+                },
+            });
+        });
 }

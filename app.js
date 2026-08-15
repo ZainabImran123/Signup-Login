@@ -18,10 +18,9 @@ function signup() {
       icon: "warning",
       title: "Missing Fields",
       text: "Please fill all fields",
-        customClass: {
-    confirmButton: 'my-custom-button-class'
-  },
-
+      customClass: {
+        confirmButton: "my-custom-button-class",
+      },
     });
     return;
   }
@@ -33,10 +32,9 @@ function signup() {
     icon: "success",
     title: "Signup Successful 🎉",
     text: "Now login to continue",
-      customClass: {
-    confirmButton: 'my-custom-button-class'
-  },
-
+    customClass: {
+      confirmButton: "my-custom-button-class",
+    },
   });
 
   showLogin();
@@ -52,7 +50,10 @@ function login() {
     Swal.fire({
       icon: "error",
       title: "No User Found",
-      text: "Please sign up first"
+      text: "Please sign up first",
+      customClass: {
+        confirmButton: "my-custom-button-class",
+      },
     });
     return;
   }
@@ -62,21 +63,20 @@ function login() {
       icon: "success",
       title: "Login Successful ✅",
       text: "Welcome back!",
-      confirmButtonColor: "#ff1e56"
+      customClass: {
+        confirmButton: "my-custom-button-class",
+      },
     }).then(() => {
-      window.location.href = "index.html"; // change if needed
+      window.location.href = "cv.html";
     });
   } else {
     Swal.fire({
       icon: "error",
       title: "Invalid Credentials",
-      text: "Email or password is incorrect"
-    });   
-    } 
-     window.location.href="cv.html";
-
-    }
-
-  
-
-
+      text: "Email or password is incorrect",
+      customClass: {
+        confirmButton: "my-custom-button-class",
+      },
+    });
+  }
+}
